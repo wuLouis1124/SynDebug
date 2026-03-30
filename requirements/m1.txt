@@ -1,0 +1,25 @@
+# Environment for:
+# - M1 + GAIA
+# - M1 + AssistantBench
+#
+# Recommended installation:
+#   conda create -n syndebug-m1 python=3.11 -y
+#   conda activate syndebug-m1
+#   python -m pip install -r requirements/m1.txt
+
+-e ./src/agdebugger
+
+aiofiles
+autogen-agentchat
+autogen-ext[openai]
+datasets>=2.14
+fastapi
+openai
+pandas
+playwright
+pyarrow
+python-dotenv
+requests
+tiktoken
+typer
+uvicorn

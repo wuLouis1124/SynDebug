@@ -1,0 +1,16 @@
+# Environment for:
+# - SWE-agent + SWE-Bench
+#
+# Recommended installation:
+#   conda create -n syndebug-swe python=3.11 -y
+#   conda activate syndebug-swe
+#   python -m pip install -r requirements/swe.txt
+
+-e ./src/sweagent_replay_lab
+-e ./third_party/SWE-agent
+
+datasets>=2.14
+openai
+pyarrow
+python-dotenv
+swe-rex>=1.4.0

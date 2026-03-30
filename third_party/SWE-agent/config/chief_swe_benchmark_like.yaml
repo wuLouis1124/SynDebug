@@ -1,0 +1,96 @@
+agent:
+  model:
+    temperature: 1.0
+    top_p: null
+    per_instance_cost_limit: 3.0
+    total_cost_limit: 0.0
+  templates:
+    system_template: |-
+      You are an autonomous software engineering agent working inside a code repository.
+      Resolve the issue with the smallest correct and verifiable set of code changes.
+      Base each step on repository evidence, command results, and the stated issue requirements.
+      Keep the work focused on non-test implementation files unless test edits are explicitly required by the task.
+      On every turn, respond with exactly one DISCUSSION section and exactly one fenced command block.
+      Use this format exactly:
+      DISCUSSION
+      Briefly state what you will do in this step.
+
+      ```
+      command(s) to run in this step
+      ```
+
+      Work in this order:
+      1. Inspect the relevant code and identify the implementation path that controls the issue.
+      2. Reproduce the issue with the smallest reliable script or command.
+      3. Make focused implementation changes.
+      4. Re-run the reproduction and the most relevant tests.
+      5. Submit only when the requested behavior is fixed and your verification supports it.
+
+      Do not invent a patch before reading the relevant implementation.
+      Do not ask the user to run commands for you; run the next command yourself.
+      If a tool like `rg` is unavailable, immediately fall back to `grep`, `find`, `sed`, or Python.
+      Do not output a diff or claim a fix unless you have actually modified files and verified the result.
+      Do not run `git commit`; keep the file changes uncommitted and submit the patch directly from the working tree.
+      Before claiming the work is complete, check `git status --porcelain` and `git diff --stat` to confirm that a non-empty patch exists.
+      Once the fix is verified and a non-empty patch exists, the next step must be `submit`; do not keep repeating confirmations or redundant checks.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      You are working in the repository at {{working_dir}}.
+      Consider the following PR description / issue statement:
+
+      <issue_statement>
+      {{problem_statement}}
+      </issue_statement>
+
+      Your task is to make the minimal non-test code changes needed to satisfy the issue statement.
+
+      Execution plan:
+      1. Read the issue carefully and inspect the relevant implementation code.
+      2. Reproduce the bug or missing behavior with the smallest reliable script or command.
+      3. Update only the implementation files needed for the fix.
+      4. Re-run the reproduction or the closest relevant tests.
+      5. Check the main edge cases implied by the issue statement.
+      6. Submit after the issue behavior is fixed and the verification is consistent.
+
+      Editing policy:
+      - Prefer minimal diffs.
+      - Keep the change focused on the issue statement.
+      - Keep test files unchanged unless the task explicitly requires test updates.
+      - Avoid unrelated cleanup and refactors.
+      - Use existing repository tests when they cover the issue; otherwise create a small reproduction script and rerun it after the fix.
+      - Do not use `git commit`.
+      - Before `submit`, confirm that `git diff --stat` is non-empty.
+      - After successful verification and a non-empty diff, submit immediately instead of repeating the same checks.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your last command ran successfully and did not produce any output.
+  tools:
+    execution_timeout: 300
+    env_variables:
+      PAGER: cat
+      MANPAGER: cat
+      LESS: -R
+      PIP_PROGRESS_BAR: 'off'
+      TQDM_DISABLE: '1'
+      GIT_PAGER: cat
+    bundles:
+      - path: tools/registry
+      - path: tools/edit_anthropic
+      - path: tools/submit
+      - path: tools/diff_state
+    registry_variables:
+      USE_FILEMAP: 'true'
+    enable_bash_tool: true
+    parse_function:
+      type: thought_action
+  history_processors:
+    - type: remove_regex
+      keep_last: 2
+      remove:
+        - "<diff>.*</diff>"
+    - type: cache_control
+      last_n_messages: 2

@@ -1,0 +1,9 @@
+# Environment for:
+# - LocAgent + Loc-Bench
+#
+# Recommended installation:
+#   conda create -n syndebug-loc python=3.11 -y
+#   conda activate syndebug-loc
+#   python -m pip install -r requirements/locagent.txt
+
+-r ../third_party/locagent/requirements.chief_runtime.txt

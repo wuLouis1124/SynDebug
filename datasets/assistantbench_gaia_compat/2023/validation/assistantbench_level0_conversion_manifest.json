@@ -1,0 +1,66 @@
+{
+  "source_jsonl": "datasets/assistantbench/assistant_bench_v1.0_dev.jsonl",
+  "output_parquet": "datasets/assistantbench_gaia_compat/2023/validation/metadata.level0.parquet",
+  "year": "2023",
+  "split": "validation",
+  "level": 0,
+  "row_count": 33,
+  "field_mapping": {
+    "task_id": "id",
+    "Question": "task",
+    "Level": "constant:0",
+    "Final answer": "answer",
+    "file_name": "constant:''",
+    "file_path": "constant:''",
+    "gold_url": "gold_url",
+    "explanation": "explanation",
+    "difficulty": "difficulty",
+    "metadata": "metadata",
+    "set": "set",
+    "source_dataset": "constant:'AssistantBench'"
+  },
+  "sample_preview": [
+    {
+      "task_id": "b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92",
+      "Question": "Which gyms near Tompkins Square Park (<200m) have fitness classes before 7am?",
+      "Level": "0",
+      "Final answer": "CrossFit East River\nAvea Pilates",
+      "file_name": "",
+      "file_path": "",
+      "gold_url": "https://beastriver.com/schedule\nhttps://aveapilates.com/book-now-ev/",
+      "explanation": "According to Google Mpas there are a few gyma near TSP, including, Body evolution, CrossFit EastRiver, Blink Fitness, and Flying Squirrel Studions. From looking at their schedules on the websites, only CrossFit East River and Avea Pilates has classes before 7 am.",
+      "difficulty": "Hard",
+      "metadata": "{'is_task_duplicated': 'no', 'duplicated_task_id': nan, 'field_of_expertise': nan}",
+      "set": "dev",
+      "source_dataset": "AssistantBench"
+    },
+    {
+      "task_id": "a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0",
+      "Question": "What are hikes in Yellowstone that have been recommended by at least three different people with kids and are highly rated on TripAdvisor (an average from 4.5/5 from at least 50 reviews)?",
+      "Level": "0",
+      "Final answer": "Trout lake trail\nArtist Point\nFountain Paint Pot\nLone Star Geyser\nStorm Point Trail",
+      "file_name": "",
+      "file_path": "",
+      "gold_url": "https://www.tripadvisor.com/ShowUserReviews-g60999-d482189-r605491440-Trout_Lake_Trail-Yellowstone_National_Park_Wyoming.html\nhttps://www.tripadvisor.com/ShowUserReviews-g60999-d482189-r503756308-Trout_Lake_Trail-Yellowstone_National_Park_Wyoming.html\nhttps://www.tripadvisor.com/ShowUserReviews-g60999-d482189-r416511671-Trout_Lake_Trail-Yellowstone_National_Park_Wyoming.html\nhttps://www.tripadvisor.com/Attraction_Review-g60999-d532065-Reviews-Artist_Point-Yellowstone_National_Park_Wyoming.html\nhttps://www.tripadvisor.com/Attraction_Review-g60999-d4430877-Reviews-Fountain_Paint_Pot-Yellowstone_National_Park_Wyoming.html\nhttps://www.tripadvisor.com/Attraction_Review-g60999-d140533-Reviews-Lone_Star_Geyser-Yellowstone_National_Park_Wyoming.html\nhttps://www.tripadvisor.com/Attraction_Review-g60999-d536177-Reviews-Storm_Point_Trail-Yellowstone_National_Park_Wyoming.html",
+      "explanation": "Trip advisor gives reviews and recommendations. It also allows filtering kid-friendly hikes. To find the reviews you need to the page of each trail. For example, Trout lake trail has many recommendatios from people with children and a rating of 4.5 form 50+ reviews",
+      "difficulty": "Hard",
+      "metadata": "{'is_task_duplicated': 'no', 'duplicated_task_id': nan, 'field_of_expertise': nan}",
+      "set": "dev",
+      "source_dataset": "AssistantBench"
+    },
+    {
+      "task_id": "2aa5dd83fbcd0dce9a3dd4592106e5b5edf738008d932e357d477bba80e59ccf",
+      "Question": "Based on recent years (2020-2023), how likely am I to hit a rainy day (at least 0.5mm of precipitation) if I travel to Seattle during the first week of September? (provide the answer in percentage)",
+      "Level": "0",
+      "Final answer": "14.2",
+      "file_name": "",
+      "file_path": "",
+      "gold_url": "https://www.wunderground.com/history/monthly/us/wa/seatac/KSEA/date/2020-9\nhttps://www.wunderground.com/history/monthly/us/wa/seatac/KSEA/date/2021-9\nhttps://www.wunderground.com/history/monthly/us/wa/seatac/KSEA/date/2022-9\nhttps://www.wunderground.com/history/monthly/us/wa/seatac/KSEA/date/2023-9",
+      "explanation": "Based on recent data, there has been at least 0.5mm of rain on 4/28 during the first week of September.",
+      "difficulty": "Medium",
+      "metadata": "{'is_task_duplicated': 'no', 'duplicated_task_id': nan, 'field_of_expertise': nan}",
+      "set": "dev",
+      "source_dataset": "AssistantBench"
+    }
+  ]
+}

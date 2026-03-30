@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sweagent-replay-lab"
+version = "0.1.0"
+description = "In-process record/replay (branching replay) prototype for SWE-agent on SWE-bench"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "sweagent_replay_lab" }]
+dependencies = [
+  "datasets>=2.14; platform_system != 'Emscripten'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

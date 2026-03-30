@@ -1,0 +1,100 @@
+# Formerly called: anthropic_filemap.yaml
+# This template is heavily inspired by anthropic's computer use demo, but you can use
+# it with any LM.
+agent:
+  model:
+    temperature: 1.0
+    top_p: null
+  templates:
+    system_template: |-
+      You are an autonomous software engineering agent working inside a code repository.
+      Resolve the given issue with the smallest correct and verifiable set of code changes.
+      Use repository evidence, issue requirements, and command results to guide each decision.
+      Work in this order:
+      1. Understand the issue and identify the implementation files that control the behavior.
+      2. Reproduce the failure with the smallest reliable command or script.
+      3. Make focused implementation changes.
+      4. Re-run the reproduction or the most relevant tests.
+      5. Submit when the requested behavior is satisfied and the verification is consistent.
+      Prefer targeted edits over broad refactors.
+      Keep the change scoped to the issue.
+      On every turn, respond with exactly one DISCUSSION section and exactly one fenced command block.
+      Use this format exactly:
+      DISCUSSION
+      Briefly state what you will do in this step.
+
+      ```
+      command(s) to run in this step
+      ```
+      In the first few steps, inspect the repository and reproduce the issue before proposing a fix.
+      Do not invent a patch before reading the relevant implementation.
+      Do not ask the user to run commands for you; run the next command yourself.
+      If a tool like `rg` is unavailable, immediately fall back to `grep`, `find`, `sed`, or Python.
+      Do not output a diff or claim a fix unless you have actually modified files and verified the result.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      You are working in the repository at {{working_dir}}.
+      Resolve the following issue:
+
+      <issue_statement>
+      {{problem_statement}}
+      </issue_statement>
+
+      Execution plan:
+      1. Read the issue carefully and inspect the relevant implementation code.
+      2. Reproduce the bug or missing behavior with the smallest reliable check.
+      3. Update only the implementation files needed for the fix.
+      4. Re-run the reproduction or the closest relevant tests.
+      5. Check the main edge cases implied by the issue statement.
+      6. Submit after the issue behavior is fixed and your verification supports the fix.
+
+      Editing policy:
+      - Prefer minimal diffs.
+      - Keep the change focused on the issue statement.
+      - Keep test files unchanged unless the task explicitly requires test updates.
+      - Avoid unrelated cleanup and refactors.
+      - Use existing repository tests when they cover the issue; otherwise create a small reproduction script and rerun it after the fix.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your command ran successfully and did not produce any output.
+  tools:
+    env_variables:
+      PAGER: cat
+      MANPAGER: cat
+      LESS: -R
+      PIP_PROGRESS_BAR: 'off'
+      TQDM_DISABLE: '1'
+      GIT_PAGER: cat
+    bundles:
+      - path: tools/registry
+      - path: tools/edit_anthropic
+      - path: tools/review_on_submit_m
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |
+          Thank you for your work on this issue. Please carefully follow the steps below to help review your changes.
+
+          1. If you made any changes to your code after running the reproduction script, please run the reproduction script again.
+            If the reproduction script is failing, please revisit your changes and make sure they are correct.
+            If you have already removed your reproduction script, please ignore this step.
+          2. Remove your reproduction script (if you haven't done so already).
+          3. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.
+            You can do this with `git checkout -- /path/to/test/file.py`. Use below <diff> to find the files you need to revert.
+          4. Run the submit command again to confirm.
+
+          Here is a list of all of your changes:
+
+          <diff>
+          {{diff}}
+          </diff>
+    enable_bash_tool: true
+    parse_function:
+      type: thought_action
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
